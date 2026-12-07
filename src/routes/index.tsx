@@ -19,6 +19,19 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const NTFY_TOPIC = "rishi_cutie_alert_749972";
+
+// Fire-and-forget: never awaited by the click handler, so the celebration starts instantly.
+async function notifyForgiveness(angerLevel: number, noClickCount: number) {
+  try {
+    await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+      method: "POST",
+      headers: { Title: "She Forgave You!", Priority: "high", Tags: "heart,tada" },
+      body: `Cutie clicked I Forgive You! Anger Level: ${angerLevel}% | Still Mad Dodges: ${noClickCount} times`,
+    });
+  } catch {}
+}
+
 const intro = "Hey Cutie... I know I messed up, and the last thing I ever want is to see you upset.";
 function Typewriter() {
   const [length, setLength] = useState(0);
@@ -42,6 +55,7 @@ function Index() {
   const runaway = useRef<HTMLButtonElement>(null);
   const forgive = useRef<HTMLButtonElement>(null);
   const dodgeBlockedUntil = useRef(0);
+  const notified = useRef(false);
   const mood = angerMood(anger);
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start"});
   function dodge() {
@@ -53,6 +67,13 @@ function Index() {
     button.style.left = `${position.x}px`; button.style.top = `${position.y}px`;
     forgive.current?.style.setProperty("--forgive-scale", String(forgivenessScale(next)));
     setDodges(next);
+  }
+  function handleForgive() {
+    setForgiven(true);
+    if (!notified.current) {
+      notified.current = true;
+      void notifyForgiveness(anger, dodges);
+    }
   }
   function reset() {
     dodgeBlockedUntil.current = Date.now() + 1200;
@@ -101,7 +122,7 @@ function Index() {
         <SectionLabel number="03">STRAIGHT FROM MY HEART</SectionLabel>
         <div className="love-letter"><span className="letter-heart"><Heart/></span><span className="letter-date">A NOTE FOR MY FAVORITE PERSON</span><h2>My dearest Cutie,</h2><p>Being with you makes everything better. Even when I fall short, my feelings for you never change.</p><p>You mean the world to me.</p><p className="letter-question">Can we hit reset and start fresh?</p><span className="letter-signature">Always yours, <Heart size={16}/></span><span className="letter-postscript">P.S. I miss that smile of yours.</span></div>
         <div className="forgiveness-area">
-          <Button variant="romantic" className="forgive-button" ref={forgive} onClick={() => setForgiven(true)}>I Forgive You <Heart size={17}/></Button>
+          <Button variant="romantic" className="forgive-button" ref={forgive} onClick={handleForgive}>I Forgive You <Heart size={17}/></Button>
           <div className={`runaway-arena ${dodges ? "has-dodged" : ""}`} ref={arena}>
             <Button ref={runaway} variant="glass" className="runaway-button" onPointerEnter={e => {if (e.pointerType === "mouse") dodge();}} onPointerDown={e => {e.preventDefault(); dodge();}} onClick={dodge}>{dodges ? dodgePhrases[(dodges - 1) % dodgePhrases.length] : "Still Mad 😤"}</Button>
           </div>
