@@ -1,0 +1,4 @@
+- [x] Create the romantic design, animated bear, and ambient piano.
+- [x] Build the anger meter, flip promises, and safely dodging button.
+- [x] Add celebration, date voucher, and replay.
+- [x] Test interactions and mobile layout.
