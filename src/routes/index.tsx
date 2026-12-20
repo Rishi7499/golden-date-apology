@@ -6,6 +6,8 @@ import { Bear } from "@/components/romance/Bear";
 import { AmbientHearts, MusicToggle } from "@/components/romance/Ambience";
 import { Promises } from "@/components/romance/Promises";
 import { Finale } from "@/components/romance/Finale";
+import { MemoryGallery } from "@/components/romance/MemoryGallery";
+import { PERSONAL_SONG_SRC, SongPlayer, usePersonalSong } from "@/components/romance/SongPlayer";
 import { angerMood, dodgePhrases, forgivenessScale, safeDodge } from "@/lib/romance";
 
 export const Route = createFileRoute("/")({
@@ -47,6 +49,7 @@ function SectionLabel({ number, children }: {number: string; children: React.Rea
 }
 
 function Index() {
+  const song = usePersonalSong(PERSONAL_SONG_SRC);
   const [anger, setAnger] = useState(45);
   const [dodges, setDodges] = useState(0);
   const [forgiven, setForgiven] = useState(false);
@@ -84,7 +87,7 @@ function Index() {
   }
   return <div className="romance-app" id="home">
     <AmbientHearts/>
-    <header className="page-header"><a className="wordmark" href="#home"><Heart size={19}/> for you, <em>Cutie.</em></a><div className="header-right"><span>A LITTLE PEACE OFFERING</span><MusicToggle/></div></header>
+    <header className="page-header"><a className="wordmark" href="#home"><Heart size={19}/> for you, <em>Cutie.</em></a><div className="header-right"><span>A LITTLE PEACE OFFERING</span><MusicToggle song={song}/></div></header>
     <main>
       <section className="hero-section">
         <div className="hero-glass">
@@ -118,8 +121,16 @@ function Index() {
         <Promises key={replay}/>
         <div className="section-divider"><Heart size={14}/></div>
       </section>
+      <section className="content-section memories-section" id="memories">
+        <SectionLabel number="03">THE LITTLE THINGS. THE EVERYTHING.</SectionLabel>
+        <h2>Moments I never<br/><em>want to lose.</em></h2>
+        <p className="section-subtitle">Six little reminders of why it will always be you. Tap a photo, Cutie.</p>
+        <MemoryGallery/>
+        <div className="section-divider"><Heart size={14}/></div>
+      </section>
       <section className="content-section note-section" id="letter">
-        <SectionLabel number="03">STRAIGHT FROM MY HEART</SectionLabel>
+        <SongPlayer song={song}/>
+        <SectionLabel number="04">STRAIGHT FROM MY HEART</SectionLabel>
         <div className="love-letter"><span className="letter-heart"><Heart/></span><span className="letter-date">A NOTE FOR MY FAVORITE PERSON</span><h2>My dearest Cutie,</h2><p>Being with you makes everything better. Even when I fall short, my feelings for you never change.</p><p>You mean the world to me.</p><p className="letter-question">Can we hit reset and start fresh?</p><span className="letter-signature">Always yours, <Heart size={16}/></span><span className="letter-postscript">P.S. I miss that smile of yours.</span></div>
         <div className="forgiveness-area">
           <Button variant="romantic" className="forgive-button" ref={forgive} onClick={handleForgive}>I Forgive You <Heart size={17}/></Button>

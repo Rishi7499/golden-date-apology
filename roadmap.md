@@ -2,3 +2,7 @@
 - [x] Build the anger meter, flip promises, and safely dodging button.
 - [x] Add celebration, date voucher, and replay.
 - [x] Test interactions and mobile layout.
+- [ ] Add six uploaded photos with animated Polaroid cards and a navigable lightbox.
+- [ ] Add shared personal-song controls and test playback handling.
+- [ ] Check the gallery and existing forgiveness interactions on desktop and mobile.
+- [ ] Connect the real song recording — waiting for the user's audio upload.

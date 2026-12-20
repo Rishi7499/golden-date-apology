@@ -32,5 +32,5 @@ use the editor.
 ## Application structure
 - Keep the single-page experience in the index route and reusable romantic interactions in `src/components/romance`; this isolates music, animation, and celebration lifecycles.
 - Keep anger thresholds and safe dodge calculations in a pure tested helper; this protects interaction rules and mobile bounds.
-- Generate music locally with Web Audio after a user gesture and clean up timers and audio contexts on unmount; this avoids broken external audio and unwanted playback.
+- Keep a single personal-song audio lifecycle shared by the header and letter player, starting after a user gesture and cleaning up on unmount; this keeps playback synchronized and avoids unwanted audio.
 - Define the romantic theme and control variants in global CSS and the shared Button; this keeps all visuals token-based.

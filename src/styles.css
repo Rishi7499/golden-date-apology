@@ -127,6 +127,45 @@ h2 { font-size: 40px; line-height: 1.3; }.section-subtitle { color: var(--muted-
 @keyframes mood-pop { from { opacity: .3; transform: translateY(10px) scale(.95); }to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes drift { 0% { transform: translate(0,0) rotate(-10deg); opacity: 0; }15%,80% { opacity: .16; }100% { transform: translate(40px,-110vh) rotate(20deg); opacity: 0; } }
 @keyframes heartbeat { 0%,100% { box-shadow: var(--rose-shadow); }50% { box-shadow: 0 8px 38px oklch(.66 .17 4 / .3); } }
+.forgiveness-area .forgive-button { z-index: 4; }
+.memories-section { max-width: 1060px; }
+.memories-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 28px; margin: 50px auto 0; padding: 8px 5px; }
+.memory-reveal { min-width: 0; opacity: 1; transform: translateY(0); transition: opacity .7s var(--memory-delay), transform .7s var(--memory-delay); }
+.memory-reveal.awaiting-reveal { opacity: 0; transform: translateY(28px); }
+.memory-card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 12px 12px 22px; text-align: left; color: var(--foreground); border: 1px solid var(--border); border-radius: 14px; background: var(--card); backdrop-filter: blur(16px); cursor: pointer; transform: rotate(var(--memory-angle)); transition: transform .35s, box-shadow .35s, border-color .35s; }
+.memory-card:hover, .memory-card:focus-visible, .memory-card:active { transform: translateY(-8px) rotate(0deg); border-color: var(--primary); box-shadow: var(--rose-shadow); }
+.memory-card:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 5px; }
+.memory-photo { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 8px; background: var(--muted); }
+.memory-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.memory-card:hover img, .memory-card:focus-visible img, .memory-card:active img { transform: scale(1.035); }
+.memory-photo-hint { position: absolute; bottom: 10px; right: 10px; display: flex; align-items: center; gap: 7px; border-radius: 20px; padding: 6px 9px; background: var(--background); color: var(--primary-light); font-size: 8px; opacity: .85; }
+.memory-number { display: flex; align-items: center; justify-content: space-between; margin: 17px 5px 10px; color: var(--primary-light); font-size: 8px; letter-spacing: 1.7px; }
+.memory-caption { margin: 0 5px; font-family: var(--font-display); font-style: italic; font-size: 15px; line-height: 1.65; color: var(--foreground); }
+.memory-lightbox { width: calc(100% - 28px); max-width: 620px; max-height: calc(100dvh - 32px); overflow-y: auto; gap: 16px; border-radius: 14px; padding: 25px; background: var(--background); box-shadow: var(--rose-shadow); }
+.memory-lightbox-title { padding-right: 25px; color: var(--primary-light); font-family: var(--font-display); font-size: 21px; font-weight: 400; }
+.memory-large-photo { display: flex; justify-content: center; border-radius: 8px; overflow: hidden; background: var(--background-deep); touch-action: pan-y; }
+.memory-large-photo img { display: block; height: min(56dvh, 620px); width: 100%; object-fit: contain; }
+.memory-full-note { text-align: center; font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.6; color: var(--foreground); }
+.memory-navigation { display: flex; align-items: center; justify-content: center; gap: 25px; }
+.memory-navigation > span { display: flex; align-items: center; gap: 12px; color: var(--primary-light); font-size: 11px; }
+.memory-navigation button { border-radius: 50%; height: 42px; width: 42px; }
+.personal-song-card { position: relative; max-width: 580px; margin: 0 auto 62px; padding: 25px 28px 20px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(135deg, var(--card), var(--glass-highlight)); box-shadow: var(--rose-shadow); backdrop-filter: blur(16px); text-align: left; }
+.song-eyebrow { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--primary-light); font-size: 8px; letter-spacing: 1.5px; margin-bottom: 23px; }
+.song-main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 15px; }
+.song-play { border-radius: 50%; width: 48px; height: 48px; padding: 0; }
+.song-play:disabled, .music-toggle:disabled { opacity: .6; }
+.song-play.needs-tap { outline: 2px solid var(--primary-light); outline-offset: 4px; }
+.song-copy { min-width: 0; }.song-copy p { margin: 0 0 7px; font-family: var(--font-display); color: var(--foreground); font-size: 18px; line-height: 1.4; }.song-copy > span { color: var(--muted-foreground); font-size: 10px; line-height: 1.5; }
+.song-wave { display: flex; align-items: center; height: 30px; gap: 3px; color: var(--primary); }.song-wave i { display: block; width: 3px; height: 8px; border-radius: 3px; background: currentColor; }.song-wave i:nth-child(2), .song-wave i:nth-child(4) { height: 17px; }.song-wave i:nth-child(3) { height: 25px; }
+.song-playing .song-wave i { animation: song-wave .9s ease-in-out infinite alternate; }.song-wave i:nth-child(2) { animation-delay: -.3s; }.song-wave i:nth-child(3) { animation-delay: -.6s; }.song-wave i:nth-child(4) { animation-delay: -.15s; }
+.song-progress { display: flex; gap: 12px; align-items: center; margin-top: 23px; font-size: 9px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }.song-progress input { min-width: 0; flex: 1; height: 4px; accent-color: var(--primary); cursor: pointer; }.song-progress input:disabled { opacity: .5; cursor: default; }
+@keyframes song-wave { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+@media (max-width: 700px) {
+  .memories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 14px; margin-top: 32px; padding: 4px 0; }
+  .memory-card { padding: 7px 7px 15px; border-radius: 10px; }.memory-photo { border-radius: 6px; }.memory-number { margin: 12px 3px 7px; font-size: 6px; letter-spacing: 1px; }.memory-caption { font-size: 12px; line-height: 1.6; margin: 0 3px; }.memory-photo-hint { font-size: 6px; padding: 5px 7px; bottom: 6px; right: 6px; gap: 4px; }.memory-photo-hint svg { width: 9px; }
+  .memory-lightbox { padding: 20px 15px; }.memory-lightbox-title { font-size: 18px; }.memory-full-note { font-size: 16px; }.memory-large-photo img { height: 48dvh; }
+  .personal-song-card { padding: 22px 17px 18px; margin-bottom: 50px; }.song-eyebrow { font-size: 6px; letter-spacing: 1px; gap: 7px; }.song-main { gap: 11px; }.song-play { height: 42px; width: 42px; }.song-copy p { font-size: 16px; }.song-copy > span { font-size: 8px; }.song-wave { gap: 2px; }.song-wave i { width: 2px; }
+}
 @media (min-width: 1500px) { .hero-section { padding-top: 45px; }.hero-glass { padding-top: 39px; padding-bottom: 42px; } }
 @media (max-width: 700px) {
   .page-header { height: 76px; padding: 0 23px; }.wordmark { font-size: 20px; }.header-right > span { display: none; }.music-toggle { top: 20px; right: 23px; width: 36px; height: 36px; }
