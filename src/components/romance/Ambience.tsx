@@ -1,9 +1,9 @@
-import { Music2, VolumeX } from "lucide-react";
+﻿import { Music2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { PersonalSong } from "./SongPlayer";
 
 export function AmbientHearts() {
-  return <div className="ambient-hearts" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <span key={i} className={`ambient-heart heart-${i % 7}`}>{i % 3 === 0 ? "✧" : "♡"}</span>)}</div>;
+  return <div className="ambient-hearts" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <span key={i} className={`ambient-heart heart-${i % 7}`}>{i % 3 === 0 ? "\u2726" : "\u2661"}</span>)}</div>;
 }
 
 export function MusicToggle({ song }: { song: PersonalSong }) {
