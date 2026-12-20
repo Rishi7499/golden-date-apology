@@ -177,3 +177,57 @@ h2 { font-size: 40px; line-height: 1.3; }.section-subtitle { color: var(--muted-
 }
 @media (max-width: 360px) { h1 { font-size: 34px; }.hero-glass { padding-left: 12px; padding-right: 12px; }.eyebrow { font-size: 6px; }.content-section { padding-left: 18px; padding-right: 18px; }h2 { font-size: 27px; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Light Sweet Theme Override */
+:root,
+body,
+#root {
+  background: linear-gradient(180deg, #fff8f5 0%, #fdecef 52%, #fffaf7 100%) !important;
+  color: #3a232b !important;
+}
+
+.romance-shell,
+.romance-card,
+.letter-card,
+.personal-song-card,
+.memory-card,
+.memory-lightbox,
+[class*="card"],
+[class*="panel"],
+[class*="surface"] {
+  background: rgba(255, 252, 250, 0.92) !important;
+  color: #3a232b !important;
+  border-color: rgba(219, 112, 147, 0.25) !important;
+  box-shadow: 0 12px 32px rgba(176, 86, 116, 0.12) !important;
+}
+
+h1, h2, h3, h4, p, span, label,
+.memory-caption,
+.memory-full-note,
+.song-copy p,
+.song-copy span {
+  color: #3a232b !important;
+}
+
+.memory-number,
+.song-eyebrow,
+.ambient-heart {
+  color: #b84a72 !important;
+}
+
+.music-toggle,
+button[data-variant="glass"] {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #7a2e4d !important;
+  border-color: rgba(219, 112, 147, 0.35) !important;
+}
+
+button[data-variant="romantic"],
+.song-play {
+  background: linear-gradient(135deg, #ff7aa2 0%, #e55b89 100%) !important;
+  color: #ffffff !important;
+}
+
+input[type="range"] {
+  accent-color: #e55b89 !important;
+}
